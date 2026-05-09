@@ -41,6 +41,21 @@ public class PageController {
     }
 
     @GetMapping("/b2b")
+    public String b2bEntry() {
+        return "redirect:/b2b/login";
+    }
+
+    @GetMapping("/b2b/login")
+    public String b2bLogin() {
+        return "b2b-login";
+    }
+
+    @GetMapping("/b2b/register")
+    public String b2bRegister() {
+        return "b2b-register";
+    }
+
+    @GetMapping("/b2b/dashboard")
     public String b2bDashboard(Model model) {
         model.addAttribute("cards", List.of(
             new DashboardCard("Projects", "Manage your project files all in one convenient place", "/b2b/projects", "projects-icon.svg", false),

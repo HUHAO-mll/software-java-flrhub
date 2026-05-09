@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B2B Login | FLRHUB</title>
+    <link rel="stylesheet" href="/css/flrhub-pages.css">
+</head>
+<body class="b2b-auth-page">
+    <main class="auth-panel">
+        <img class="auth-logo" src="/images/FLRHUB-Logo_UPDATED.svg" alt="FLRHUB">
+        <section class="auth-inner">
+            <h1>B2B Log In</h1>
+            <p class="auth-subheading">Need a FLRHUB B2B account? <a href="/b2b/register">Sign up here</a></p>
+
+            <form action="/b2b/login" method="post">
+                <label class="auth-field" for="email">
+                    <span>Email Address</span>
+                    <input id="email" name="email" type="email" placeholder="Type here..." autocomplete="email">
+                </label>
+
+                <label class="auth-field" for="password">
+                    <span>Password</span>
+                    <input id="password" name="password" type="password" placeholder="Type here..." autocomplete="current-password">
+                </label>
+
+                <a class="auth-link" href="/forgot-password">Forgot your password?</a>
+
+                <button class="auth-button" type="submit">Sign In</button>
+            </form>
+
+            <p class="auth-footnote">For customer access, please use the <a href="/login">main login</a></p>
+        </section>
+    </main>
+    <img class="auth-background-logo" src="/images/bg_logo.png" alt="">
+</body>
+</html>
