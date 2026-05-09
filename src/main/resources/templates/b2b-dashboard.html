@@ -1,55 +1,220 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en-AU" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>B2B Dashboard | FLRHUB</title>
+    <title>B2B Dashboard | FLRHUB B2B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/flrhub-pages.css">
+    <script>
+        (function () {
+            try {
+                var collapsed = localStorage.getItem("b2bSidebarCollapsed") === "1";
+                var isMobile = window.matchMedia("(max-width: 1023px)").matches;
+                if (!isMobile && collapsed) {
+                    var style = document.createElement("style");
+                    style.id = "sidebar-initial-state";
+                    style.textContent = "#b2bSidebar{width:0!important}#b2bMain{margin-left:0!important}[data-navbar-left]{display:flex!important}[data-navbar-spacer]{display:none!important}";
+                    document.head.appendChild(style);
+                }
+                if (isMobile) {
+                    var mobileStyle = document.createElement("style");
+                    mobileStyle.textContent = "[data-navbar-left]{display:flex!important}[data-navbar-spacer]{display:none!important}";
+                    document.head.appendChild(mobileStyle);
+                }
+            } catch (error) {
+            }
+        })();
+    </script>
 </head>
-<body class="b2b-page">
-    <aside class="b2b-sidebar" aria-label="B2B navigation">
-        <a class="b2b-logo" href="/b2b">
-            <img src="/images/FLRHUB-LOGO_Footer.svg" alt="FLRHUB">
-        </a>
-        <nav>
-            <a href="/b2b">Dashboard</a>
-            <a href="/b2b/projects">Projects</a>
-            <a href="/b2b/marketplace">Marketplace</a>
-            <a href="/b2b/orders">Orders</a>
+<body class="b2b-app-page">
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <aside id="b2bSidebar" class="b2b-sidebar" aria-label="B2B navigation">
+        <div class="b2b-sidebar-header">
+            <a href="/b2b/dashboard" data-sidebar-logo>
+                <img src="/images/FLRHUB-Logo_UPDATED.png" alt="FLRHUB">
+            </a>
+            <button type="button" class="sidebar-toggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-expanded="true">
+                <img src="/images/b2b/dashboard/logout0.svg" alt="">
+            </button>
+        </div>
+
+        <nav class="b2b-sidebar-nav" data-sidebar-content>
+            <a th:each="item : ${navItems}"
+               th:href="${item.href()}"
+               class="b2b-sidebar-item"
+               th:classappend="${item.active()} ? ' active'">
+                <span class="b2b-sidebar-active-bar"></span>
+                <span class="b2b-sidebar-link-inner">
+                    <span class="b2b-sidebar-icon" th:style="|--icon-url: url('/images/b2b/${item.icon()}')|"></span>
+                    <span class="b2b-sidebar-label" th:text="${item.label()}">Dashboard</span>
+                </span>
+            </a>
+
+            <div class="b2b-sidebar-community">
+                <span class="b2b-sidebar-active-bar"></span>
+                <span class="b2b-sidebar-link-inner">
+                    <span class="b2b-sidebar-label muted">Community Hub</span>
+                    <span class="b2b-sidebar-pill">Coming Soon</span>
+                </span>
+            </div>
         </nav>
-        <form class="sidebar-logout" action="/b2b/logout" method="post">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-            <button type="submit">Logout</button>
-        </form>
+
+        <div class="b2b-sidebar-footer">
+            <div class="sidebar-footer-title">About Us</div>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/returns">Returns Policy</a>
+        </div>
     </aside>
 
-    <main class="b2b-main">
-        <section class="dashboard-heading">
-            <h1>Dashboard</h1>
-            <p>
-                Welcome to the FLRHUB Dashboard. Your central hub for everything flooring. Access your current
-                projects, explore the flooring product marketplace, manage new customer leads on the job board,
-                and stay organised with built-in invoicing and calendar tools.
-            </p>
-        </section>
+    <main id="b2bMain" class="b2b-main">
+        <header id="b2bNavbar" class="b2b-navbar">
+            <div class="navbar-left" data-navbar-left>
+                <img src="/images/FLRHUB-Logo_UPDATED.png" class="navbar-logo" alt="FLRHUB">
+                <button type="button" class="navbar-icon-button" data-sidebar-toggle aria-label="Toggle sidebar">
+                    <img src="/images/b2b/dashboard/nav_menu.svg" alt="">
+                </button>
+            </div>
+            <div class="navbar-spacer" data-navbar-spacer></div>
+            <div class="navbar-right">
+                <div class="navbar-user" data-user-menu-root>
+                    <button type="button" class="navbar-user-button" data-user-menu-button aria-expanded="false">
+                        <span th:text="${username}">Test User</span>
+                        <svg viewBox="0 0 10 6" aria-hidden="true">
+                            <path d="M0 0l5 6 5-6H0z"></path>
+                        </svg>
+                    </button>
+                    <div class="navbar-user-menu" data-user-menu-panel hidden>
+                        <a href="/b2b/profile">View Profile</a>
+                        <button type="button">Payment Details</button>
+                        <button type="button">My Billing Settings</button>
+                        <form action="/b2b/logout" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit">Sign Out</button>
+                        </form>
+                    </div>
+                </div>
+                <a class="navbar-icon-button" href="/b2b/notifications" aria-label="Notifications">
+                    <img src="/images/b2b/dashboard/nav_noti.svg" alt="">
+                </a>
+                <button type="button" class="navbar-icon-button" aria-label="Cart">
+                    <img src="/images/b2b/dashboard/nav_cart.svg" alt="">
+                </button>
+            </div>
+        </header>
 
-        <section class="dashboard-grid" aria-label="Dashboard shortcuts">
-            <a th:each="card : ${cards}"
-               class="dashboard-card"
-               th:classappend="${card.comingSoon()} ? ' coming-soon'"
-               th:href="${card.href() != null && !card.comingSoon()} ? ${card.href()} : null">
-                <span class="corner top"></span>
-                <span class="corner bottom"></span>
-                <span class="dashboard-icon-frame">
-                    <img th:src="@{/images/b2b/dashboard/{icon}(icon=${card.icon()})}" th:alt="${card.title()}">
-                </span>
-                <span class="dashboard-card-copy">
-                    <strong th:text="${card.title()}">Projects</strong>
-                    <small th:text="${card.description()}">Manage your project files all in one convenient place</small>
-                </span>
-                <span class="dashboard-card-footer" th:text="${card.comingSoon()} ? 'Coming soon' : '>>>>>>'">&gt;&gt;&gt;&gt;&gt;&gt;</span>
-            </a>
+        <section class="b2b-content-shell">
+            <section class="dashboard-heading">
+                <h1>Dashboard</h1>
+                <p>
+                    Welcome to the FLRHUB Dashboard. Your central hub for everything flooring. Access your current
+                    projects, explore the flooring product marketplace, manage new customer leads on the job board,
+                    and stay organised with built-in invoicing and calendar tools.
+                </p>
+            </section>
+
+            <section class="dashboard-grid" aria-label="Dashboard shortcuts">
+                <a th:each="card : ${cards}"
+                   class="dashboard-card"
+                   th:classappend="${card.comingSoon()} ? ' coming-soon'"
+                   th:href="${card.href() != null && !card.comingSoon()} ? ${card.href()} : null">
+                    <span class="dashboard-card-corners-top"></span>
+                    <span class="dashboard-card-corners-bottom"></span>
+                    <span class="dashboard-card-header">
+                        <span class="dashboard-card-icon-container">
+                            <span class="dashboard-card-icon-corner-tl"></span>
+                            <span class="dashboard-card-icon-corner-br"></span>
+                            <img class="dashboard-card-icon" th:src="@{/images/b2b/dashboard/{icon}(icon=${card.icon()})}" th:alt="${card.title()}">
+                        </span>
+                    </span>
+                    <span class="dashboard-card-content">
+                        <strong th:text="${card.title()}">Projects</strong>
+                        <small th:text="${card.description()}">Manage your project files all in one convenient place</small>
+                    </span>
+                    <span class="dashboard-card-footer" th:text="${card.comingSoon()} ? 'Coming soon' : '>>>>>>'">&gt;&gt;&gt;&gt;&gt;&gt;</span>
+                </a>
+            </section>
         </section>
     </main>
+
+    <script>
+        (function () {
+            var sidebar = document.getElementById("b2bSidebar");
+            var main = document.getElementById("b2bMain");
+            var overlay = document.querySelector("[data-sidebar-overlay]");
+            var navbarLeft = document.querySelector("[data-navbar-left]");
+            var navbarSpacer = document.querySelector("[data-navbar-spacer]");
+            var toggles = document.querySelectorAll("[data-sidebar-toggle]");
+            var userButton = document.querySelector("[data-user-menu-button]");
+            var userPanel = document.querySelector("[data-user-menu-panel]");
+
+            function isMobile() {
+                return window.matchMedia("(max-width: 1023px)").matches;
+            }
+
+            function setDesktopCollapsed(collapsed) {
+                sidebar.classList.toggle("collapsed", collapsed);
+                main.classList.toggle("sidebar-collapsed", collapsed);
+                navbarLeft.classList.toggle("show", collapsed);
+                navbarSpacer.classList.toggle("hidden", collapsed);
+                toggles.forEach(function (button) {
+                    button.setAttribute("aria-expanded", String(!collapsed));
+                });
+                localStorage.setItem("b2bSidebarCollapsed", collapsed ? "1" : "0");
+            }
+
+            function closeMobile() {
+                sidebar.classList.remove("open");
+                overlay.classList.remove("show");
+            }
+
+            function toggleSidebar() {
+                if (isMobile()) {
+                    sidebar.classList.toggle("open");
+                    overlay.classList.toggle("show", sidebar.classList.contains("open"));
+                    return;
+                }
+                setDesktopCollapsed(!sidebar.classList.contains("collapsed"));
+            }
+
+            toggles.forEach(function (button) {
+                button.addEventListener("click", toggleSidebar);
+            });
+            overlay.addEventListener("click", closeMobile);
+
+            if (!isMobile()) {
+                setDesktopCollapsed(localStorage.getItem("b2bSidebarCollapsed") === "1");
+            }
+
+            window.addEventListener("resize", function () {
+                if (isMobile()) {
+                    sidebar.classList.remove("collapsed");
+                    main.classList.remove("sidebar-collapsed");
+                    navbarLeft.classList.add("show");
+                    navbarSpacer.classList.add("hidden");
+                } else {
+                    closeMobile();
+                    setDesktopCollapsed(localStorage.getItem("b2bSidebarCollapsed") === "1");
+                }
+            });
+
+            userButton.addEventListener("click", function () {
+                var hidden = userPanel.hasAttribute("hidden");
+                userPanel.toggleAttribute("hidden", !hidden);
+                userButton.setAttribute("aria-expanded", String(hidden));
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!event.target.closest("[data-user-menu-root]")) {
+                    userPanel.setAttribute("hidden", "");
+                    userButton.setAttribute("aria-expanded", "false");
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

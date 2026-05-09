@@ -1,6 +1,7 @@
 package com.flrhub.controller;
 
 import com.flrhub.service.EmailService;
+import java.security.Principal;
 import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -115,7 +116,12 @@ public class PageController {
         );
 
         try {
-            emailService.sendB2bRegistrationEmail(email.trim().toLowerCase(), firstName.trim());
+            emailService.sendB2bRegistrationEmail(
+                email.trim().toLowerCase(),
+                firstName.trim(),
+                lastName.trim(),
+                type
+            );
         } catch (RuntimeException exception) {
             LOGGER.warn("B2B registration email failed for {}", email, exception);
         }
@@ -125,7 +131,25 @@ public class PageController {
     }
 
     @GetMapping("/b2b/dashboard")
-    public String b2bDashboard(Model model) {
+    public String b2bDashboard(Model model, Principal principal) {
+        String email = principal != null ? principal.getName() : "";
+        String displayName = resolveDisplayName(email);
+
+        model.addAttribute("username", displayName.isBlank() ? email : displayName);
+        model.addAttribute("navItems", List.of(
+            new NavItem("Dashboard", "/b2b/dashboard", "sidebar/dashboard.svg", true),
+            new NavItem("Projects", "/b2b/projects", "sidebar/project.svg", false),
+            new NavItem("Marketplace", "/b2b/marketplace", "sidebar/marketplace.svg", false),
+            new NavItem("Job Board", "/b2b/job-board", "sidebar/jobboard.svg", false),
+            new NavItem("FLRHUB Orders", "/b2b/orders", "sidebar/orders.svg", false),
+            new NavItem("Customer Invoices", "/b2b/invoices", "sidebar/invoice.svg", false),
+            new NavItem("Customer Quotes", "/b2b/customerquotes", "sidebar/customerquote.svg", false),
+            new NavItem("Costing Sheets", "/b2b/costing-sheet", "sidebar/costingsheet.svg", false),
+            new NavItem("Calendar", "/b2b/calendar", "sidebar/calendar.svg", false),
+            new NavItem("Notifications", "/b2b/notifications", "sidebar/notification.svg", false),
+            new NavItem("Contacts", "/b2b/contact", "sidebar/contact.svg", false),
+            new NavItem("Settings", "/b2b/settings", "sidebar/setting.svg", false)
+        ));
         model.addAttribute("cards", List.of(
             new DashboardCard("Projects", "Manage your project files all in one convenient place", "/b2b/projects", "projects-icon.svg", false),
             new DashboardCard("Marketplace", "Access Australia's leading flooring marketplace", "/b2b/marketplace", "marketplace-icon.svg", false),
@@ -144,9 +168,38 @@ public class PageController {
         return "b2b-dashboard";
     }
 
+    private String resolveDisplayName(String email) {
+        if (email == null || email.isBlank()) {
+            return "";
+        }
+
+        return jdbcTemplate.query(
+            """
+            SELECT first_name, last_name
+            FROM users
+            WHERE email = ?
+            LIMIT 1
+            """,
+            rs -> {
+                if (!rs.next()) {
+                    return email;
+                }
+                String fullName = "%s %s".formatted(
+                    rs.getString("first_name"),
+                    rs.getString("last_name")
+                ).trim();
+                return fullName.isBlank() ? email : fullName;
+            },
+            email
+        );
+    }
+
     public record CategoryCard(String name, String slug, int imageIndex) {
     }
 
     public record DashboardCard(String title, String description, String href, String icon, boolean comingSoon) {
+    }
+
+    public record NavItem(String label, String href, String icon, boolean active) {
     }
 }

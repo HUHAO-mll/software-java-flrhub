@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet">
+    <title>Welcome to FLRHUB!</title>
+
+    <style>
+        p {
+            font-family: Figtree, sans-serif;
+            font-style: normal;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .email-container {
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .email-logo {
+            width: 224px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .email-footer-logo {
+            width: 128px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        a.email-link {
+            text-decoration: none;
+            font-family: Figtree, sans-serif;
+            font-style: normal;
+            font-size: 16px;
+        }
+
+        a.email-link:hover {
+            cursor: pointer;
+        }
+
+        .email-logo-section {
+            background-color: #13353E;
+            padding: 20px;
+            border-bottom: solid 2px #F9803A;
+        }
+
+        .email-header {
+            font-family: Figtree, sans-serif;
+            font-style: normal;
+            font-size: 20px;
+            font-weight: 700;
+            color: #F9803A;
+            text-transform: uppercase;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .email-details {
+            font-family: Figtree, sans-serif;
+            font-style: normal;
+            text-align: left;
+            padding: 10px 5px;
+        }
+
+        .email-footer {
+            width: 100%;
+            background-color: #13353E;
+            padding: 20px;
+            text-align: center;
+            color: #F9803A;
+            border-top: solid 2px #F9803A;
+        }
+
+        a.email-footer-links {
+            font-family: Figtree, sans-serif;
+            font-style: normal;
+            font-size: 11px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #F9803A;
+        }
+
+        a.email-footer-links:hover {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="email-logo-section">
+            <a href="https://flrhub.com.au/" target="_blank" class="email-link">
+                <img class="email-logo" src="https://flrhub.com.au/images/FLRHUB-Logo_UPDATED.png" alt="FLRHUB Logo">
+            </a>
+        </div>
+
+        <div class="email-container">
+            <div class="email-header">
+                <h2 style="font-weight: 700;">Welcome to FLRHUB</h2>
+                <h3 style="font-size: 18px;">We are nearly there!</h3>
+            </div>
+
+            <div class="email-details">
+                <p style="font-size: 18px; font-weight: 600;">Hi&nbsp;<span th:text="${fullName}">FLRHUB Member</span>,</p>
+
+                <p>FLRHUB was built to simplify the flooring industry - we are here to make your life easier.</p>
+
+                <p>
+                    FLRHUB is a one-stop-shop for the B2B flooring sector, providing everything from estimations, tendering for jobs,
+                    to purchasing materials and delivering them directly to your site. As a dedicated community, we streamline processes
+                    and simplify workflows through our first-to-market flooring offering. Our secure platform is easy to use and pulls
+                    everything together, making FLRHUB the future of the flooring industry.
+                </p>
+
+                <h3 style="font-size: 18px; font-weight: 600;">WHAT'S NEXT?</h3>
+                <p>
+                    Our team is currently reviewing your application. As our community continues to grow, we're committed to keeping it secure,
+                    which is why we assess each application individually.
+                </p>
+                <p>
+                    If your application is approved, you'll receive an <strong>'Account Activated'</strong> email with access details and
+                    a prompt to complete your profile. Please note: approval is not guaranteed.
+                </p>
+
+                <p>
+                    In the meantime, why not familiarise yourself with all the benefits of being a FLRHUB Member.
+                </p>
+
+                <div th:if="${type == 'Builder'}">
+                    <p><strong>As a builder you can:</strong></p>
+                    <ul>
+                        <li>Purchase materials and equipment easily through our Marketplace</li>
+                        <li>Hire the best people through our Job Board</li>
+                        <li>Save time using our hassle-free estimation service</li>
+                        <li>Deliver to site with our nationwide shipping options</li>
+                        <li>Apply for a trade account</li>
+                    </ul>
+                </div>
+                <div th:if="${type == 'Installer'}">
+                    <p><strong>As an installer you can:</strong></p>
+                    <ul>
+                        <li>Purchase materials and equipment easily through our Marketplace</li>
+                        <li>Tender for jobs via our Job Board</li>
+                        <li>Get your estimates done quickly and easily with our hassle-free service</li>
+                        <li>Deliver to site with our nationwide shipping options</li>
+                        <li>Apply for a trade account</li>
+                    </ul>
+                </div>
+
+                <p>All of this, any time of day with 24/7 access.</p>
+
+                <div style="margin-top: 20px;">
+                    <p style="font-size: 18px;">Best regards,</p>
+                    <p style="font-size: 18px;">FLRHUB Team</p>
+                </div>
+            </div>
+
+            <div class="email-footer">
+                <a href="https://flrhub.com.au/" target="_blank" class="email-link">
+                    <img class="email-footer-logo" src="https://flrhub.com.au/images/FLRHUB-Logo_UPDATED.png" alt="FLRHUB Logo">
+                </a>
+                <p style="font-size: 12px; margin-bottom: 8px;">ABN: 68 649 251 543</p>
+                <p style="font-size: 12px; margin-bottom: 8px;">&copy;2001-2025 All Rights Reserved. FLRHUB&reg;</p>
+                <a class="email-footer-links" style="margin-right: 10px;" href="https://flrhub.com.au/privacy/" target="_blank">Privacy Policy</a>
+                <a class="email-footer-links" href="https://flrhub.com.au/terms/" target="_blank">Terms and Conditions</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
