@@ -1,0 +1,9 @@
+app:
+  mail:
+    enabled: true
+    from-address: hello@flrhub.com.au
+    from-name: FLRHUB
+    mailgun:
+      domain: mg.flrhub.com.au
+      secret: replace-with-mailgun-secret
+      endpoint: api.mailgun.net

@@ -6,3 +6,4 @@ target/
 .DS_Store
 *.sql
 *.sql.gz
+src/main/resources/application-local.yml
