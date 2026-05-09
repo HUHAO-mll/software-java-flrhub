@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: flrhub-java
+  datasource:
+    url: jdbc:mysql://localhost:3307/java_demo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: java
+    password: java123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
