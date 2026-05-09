@@ -1,17 +1,24 @@
 package com.flrhub.controller;
 
 import java.util.List;
+import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class PageController {
     private final JdbcTemplate jdbcTemplate;
+    private final PasswordEncoder passwordEncoder;
 
-    public PageController(JdbcTemplate jdbcTemplate) {
+    public PageController(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
         this.jdbcTemplate = jdbcTemplate;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @GetMapping("/")
@@ -53,6 +60,55 @@ public class PageController {
     @GetMapping("/b2b/register")
     public String b2bRegister() {
         return "b2b-register";
+    }
+
+    @PostMapping("/b2b/register")
+    public String registerB2bUser(
+        @RequestParam String firstName,
+        @RequestParam String lastName,
+        @RequestParam String email,
+        @RequestParam String password,
+        @RequestParam(defaultValue = "Builder") String type,
+        RedirectAttributes redirectAttributes
+    ) {
+        if (!List.of("Builder", "Installer").contains(type)) {
+            redirectAttributes.addFlashAttribute("error", "Please choose a valid account type.");
+            return "redirect:/b2b/register";
+        }
+
+        if (password == null || password.length() < 8) {
+            redirectAttributes.addFlashAttribute("error", "Password must be at least 8 characters.");
+            return "redirect:/b2b/register";
+        }
+
+        Integer existingUsers = jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM users WHERE email = ?",
+            Integer.class,
+            email
+        );
+
+        if (existingUsers != null && existingUsers > 0) {
+            redirectAttributes.addFlashAttribute("error", "An account with this email already exists.");
+            return "redirect:/b2b/register";
+        }
+
+        jdbcTemplate.update(
+            """
+            INSERT INTO users
+                (first_name, last_name, email, uid, password, type, status, email_verified_at, created_at, updated_at)
+            VALUES
+                (?, ?, ?, ?, ?, ?, 'Activated', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+            """,
+            firstName.trim(),
+            lastName.trim(),
+            email.trim().toLowerCase(),
+            UUID.randomUUID().toString(),
+            passwordEncoder.encode(password),
+            type
+        );
+
+        redirectAttributes.addFlashAttribute("registered", true);
+        return "redirect:/b2b/login";
     }
 
     @GetMapping("/b2b/dashboard")

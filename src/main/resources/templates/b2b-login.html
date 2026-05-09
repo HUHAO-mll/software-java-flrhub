@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,11 @@
             <p class="auth-subheading">Need a FLRHUB B2B account? <a href="/b2b/register">Sign up here</a></p>
 
             <form action="/b2b/login" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="auth-alert success" th:if="${registered}">Account created. You can sign in now.</div>
+                <div class="auth-alert success" th:if="${param.logout}">You have been signed out.</div>
+                <div class="auth-alert error" th:if="${param.error}">The email or password is incorrect, or this account is not active.</div>
+
                 <label class="auth-field" for="email">
                     <span>Email Address</span>
                     <input id="email" name="email" type="email" placeholder="Type here..." autocomplete="email">

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,18 +13,46 @@
             <h1>Create B2B Account</h1>
             <p class="auth-subheading">Already have a FLRHUB B2B account? <a href="/b2b/login">Log in here</a></p>
 
-            <div class="register-options" aria-label="Account type">
-                <a href="/b2b/register/details" class="register-option">
-                    <strong>Builder</strong>
-                    <span>Create projects, manage quotes, orders, invoices, and contacts.</span>
-                </a>
-                <a href="/b2b/register/details" class="register-option">
-                    <strong>Installer</strong>
-                    <span>Access marketplace tools, job board workflows, and project operations.</span>
-                </a>
-            </div>
+            <form action="/b2b/register" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="auth-alert error" th:if="${error}" th:text="${error}">Registration error</div>
 
-            <a class="auth-button" href="/b2b/register/details">Continue</a>
+                <div class="auth-field-row">
+                    <label class="auth-field" for="firstName">
+                        <span>First Name</span>
+                        <input id="firstName" name="firstName" type="text" placeholder="Type here..." required>
+                    </label>
+                    <label class="auth-field" for="lastName">
+                        <span>Last Name</span>
+                        <input id="lastName" name="lastName" type="text" placeholder="Type here..." required>
+                    </label>
+                </div>
+
+                <label class="auth-field" for="email">
+                    <span>Email Address</span>
+                    <input id="email" name="email" type="email" placeholder="Type here..." autocomplete="email" required>
+                </label>
+
+                <label class="auth-field" for="password">
+                    <span>Password</span>
+                    <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                </label>
+
+                <div class="register-options" aria-label="Account type">
+                    <label class="register-option">
+                        <input type="radio" name="type" value="Builder" checked>
+                        <strong>Builder</strong>
+                        <span>Create projects, manage quotes, orders, invoices, and contacts.</span>
+                    </label>
+                    <label class="register-option">
+                        <input type="radio" name="type" value="Installer">
+                        <strong>Installer</strong>
+                        <span>Access marketplace tools, job board workflows, and project operations.</span>
+                    </label>
+                </div>
+
+                <button class="auth-button" type="submit">Create Account</button>
+            </form>
         </section>
     </main>
     <img class="auth-background-logo" src="/images/bg_logo.png" alt="">

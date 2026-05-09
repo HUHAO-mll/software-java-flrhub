@@ -17,6 +17,10 @@
             <a href="/b2b/marketplace">Marketplace</a>
             <a href="/b2b/orders">Orders</a>
         </nav>
+        <form class="sidebar-logout" action="/b2b/logout" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit">Logout</button>
+        </form>
     </aside>
 
     <main class="b2b-main">
