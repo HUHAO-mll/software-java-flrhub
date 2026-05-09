@@ -1,7 +1,10 @@
 package com.flrhub.controller;
 
+import com.flrhub.service.EmailService;
 import java.util.List;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -13,12 +16,16 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class PageController {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PageController.class);
+
     private final JdbcTemplate jdbcTemplate;
     private final PasswordEncoder passwordEncoder;
+    private final EmailService emailService;
 
-    public PageController(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder) {
+    public PageController(JdbcTemplate jdbcTemplate, PasswordEncoder passwordEncoder, EmailService emailService) {
         this.jdbcTemplate = jdbcTemplate;
         this.passwordEncoder = passwordEncoder;
+        this.emailService = emailService;
     }
 
     @GetMapping("/")
@@ -106,6 +113,12 @@ public class PageController {
             passwordEncoder.encode(password),
             type
         );
+
+        try {
+            emailService.sendB2bRegistrationEmail(email.trim().toLowerCase(), firstName.trim());
+        } catch (RuntimeException exception) {
+            LOGGER.warn("B2B registration email failed for {}", email, exception);
+        }
 
         redirectAttributes.addFlashAttribute("registered", true);
         return "redirect:/b2b/login";
