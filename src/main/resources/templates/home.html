@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FLRHUB</title>
+    <link rel="stylesheet" href="/css/flrhub-pages.css">
+</head>
+<body class="home-page">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="FLRHUB home">
+            <img src="/images/FLRHUB-Logo_UPDATED.svg" alt="FLRHUB">
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+            <a href="/marketplace/all">Marketplace</a>
+            <a href="/b2b">B2B</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <main class="home-shell">
+        <section class="home-content">
+            <h1>Find Flooring With FLRHUB</h1>
+
+            <div class="flooring-grid">
+                <div class="grid-column" th:each="column, columnStatus : ${gridStructure}">
+                    <th:block th:each="categoryIndex, itemStatus : ${column}">
+                        <a th:if="${categoryIndex >= 0}"
+                           class="grid-item"
+                           th:classappend="${columnStatus.index == 2 and itemStatus.index > 0 ? (itemStatus.index < column.size() - 1 ? ' reduced-height' : ' mini-height') : ' standard-height'}"
+                           th:href="@{/marketplace/{slug}(slug=${categories[categoryIndex].slug()})}">
+                            <img th:src="@{/images/categories/{image}.png(image=${categories[categoryIndex].imageIndex()})}"
+                                 th:alt="${categories[categoryIndex].name()}">
+                            <span th:text="${#strings.toUpperCase(categories[categoryIndex].name())}">CATEGORY</span>
+                        </a>
+                        <a th:if="${categoryIndex < 0}" class="grid-item mini-height view-all" href="/marketplace/all">
+                            <span>View All Accessory Products</span>
+                        </a>
+                    </th:block>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

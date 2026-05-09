@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B2B Dashboard | FLRHUB</title>
+    <link rel="stylesheet" href="/css/flrhub-pages.css">
+</head>
+<body class="b2b-page">
+    <aside class="b2b-sidebar" aria-label="B2B navigation">
+        <a class="b2b-logo" href="/b2b">
+            <img src="/images/FLRHUB-LOGO_Footer.svg" alt="FLRHUB">
+        </a>
+        <nav>
+            <a href="/b2b">Dashboard</a>
+            <a href="/b2b/projects">Projects</a>
+            <a href="/b2b/marketplace">Marketplace</a>
+            <a href="/b2b/orders">Orders</a>
+        </nav>
+    </aside>
+
+    <main class="b2b-main">
+        <section class="dashboard-heading">
+            <h1>Dashboard</h1>
+            <p>
+                Welcome to the FLRHUB Dashboard. Your central hub for everything flooring. Access your current
+                projects, explore the flooring product marketplace, manage new customer leads on the job board,
+                and stay organised with built-in invoicing and calendar tools.
+            </p>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Dashboard shortcuts">
+            <a th:each="card : ${cards}"
+               class="dashboard-card"
+               th:classappend="${card.comingSoon()} ? ' coming-soon'"
+               th:href="${card.href() != null && !card.comingSoon()} ? ${card.href()} : null">
+                <span class="corner top"></span>
+                <span class="corner bottom"></span>
+                <span class="dashboard-icon-frame">
+                    <img th:src="@{/images/b2b/dashboard/{icon}(icon=${card.icon()})}" th:alt="${card.title()}">
+                </span>
+                <span class="dashboard-card-copy">
+                    <strong th:text="${card.title()}">Projects</strong>
+                    <small th:text="${card.description()}">Manage your project files all in one convenient place</small>
+                </span>
+                <span class="dashboard-card-footer" th:text="${card.comingSoon()} ? 'Coming soon' : '>>>>>>'">&gt;&gt;&gt;&gt;&gt;&gt;</span>
+            </a>
+        </section>
+    </main>
+</body>
+</html>
